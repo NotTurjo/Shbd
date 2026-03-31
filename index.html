@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Looking for Nafid Baby??</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #f472b6;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(255,100,180,0.25) 0%, transparent 50%);
+    animation: bgShine 6s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes bgShine {
+    from { opacity: 0.7; }
+    to   { opacity: 1; }
+  }
+
+  .particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .p {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    animation: particleFloat linear infinite;
+  }
+  @keyframes particleFloat {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    padding: 40px;
+    width: 100%;
+    max-width: 1000px;
+    flex-wrap: wrap;
+  }
+
+  .left {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    animation: fadeSlideLeft 0.8s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes fadeSlideLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .bubble {
+    position: relative;
+    background: #fff;
+    border-radius: 36px;
+    padding: 30px 40px;
+    box-shadow: 0 10px 50px rgba(200,30,100,0.18), 0 2px 8px rgba(0,0,0,0.08);
+    animation: bubbleFloat 3.5s ease-in-out infinite;
+    max-width: 300px;
+  }
+  @keyframes bubbleFloat {
+    0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+    50%       { transform: translateY(-12px) rotate(0.5deg); }
+  }
+  .bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -38px;
+    right: 50px;
+    width: 16px; height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 12px 10px 0 7px #fff, 22px 20px 0 3px #fff;
+  }
+  .bubble h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    text-align: center;
+    color: #e91e8c;
+    animation: textPulse 2.5s ease-in-out infinite;
+  }
+  .bubble h1 span { color: #1a1a1a; }
+  @keyframes textPulse {
+    0%, 100% { color: #e91e8c; }
+    50%       { color: #ff5ab0; }
+  }
+
+  .btns { display: flex; gap: 18px; padding-left: 4px; }
+
+  .btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.25rem;
+    padding: 14px 30px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:active { transform: scale(0.94) !important; }
+
+  .btn-no {
+    background: #111;
+    color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 5px 0 #000, 0 8px 20px rgba(0,0,0,0.3);
+    animation: btnBounce 3s ease-in-out infinite;
+  }
+  @keyframes btnBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+  }
+  .btn-no:hover { box-shadow: 0 8px 0 #000; transform: translateY(-4px); }
+
+  .btn-yes {
+    background: #fff;
+    color: #e91e8c;
+    border: 3px solid #e91e8c;
+    border-radius: 10px;
+    box-shadow: 0 5px 0 #c2185b, 0 8px 20px rgba(233,30,140,0.25);
+    animation: btnBounce 3s ease-in-out infinite 0.4s;
+  }
+  .btn-yes:hover { box-shadow: 0 8px 0 #c2185b; transform: translateY(-4px); }
+  .btn-yes .ribbon {
+    position: absolute; top: -14px; right: -8px;
+    font-size: 1.3rem;
+    animation: ribbonSpin 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes ribbonSpin {
+    0%, 100% { transform: rotate(-12deg) scale(1); }
+    50%       { transform: rotate(12deg) scale(1.15); }
+  }
+  .btn-no .grip {
+    position: absolute; top: -14px; left: 10px;
+    font-size: 1.1rem;
+    animation: gripWiggle 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes gripWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25%       { transform: rotate(-15deg); }
+    75%       { transform: rotate(15deg); }
+  }
+
+  .right { animation: fadeSlideRight 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
+  @keyframes fadeSlideRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .img-wrap {
+    position: relative;
+    width: 300px; height: auto;
+    animation: imgFloat 4s ease-in-out infinite;
+  }
+  @keyframes imgFloat {
+    0%, 100% { transform: translateY(0) rotate(0.3deg); }
+    50%       { transform: translateY(-16px) rotate(-0.3deg); }
+  }
+  .img-shadow {
+    position: absolute; bottom: -16px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 20px;
+    background: rgba(180,30,100,0.25);
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: shadowPulse 4s ease-in-out infinite;
+  }
+  @keyframes shadowPulse {
+    0%, 100% { width: 180px; opacity: 0.3; }
+    50%       { width: 220px; opacity: 0.5; }
+  }
+  .img-box {
+    width: 100%; height: 100%;
+    border-radius: 8px; overflow: hidden; position: relative;
+  }
+#charImg {
+    width: 100%; 
+    height: auto; /* এখানে পরিবর্তন */
+    object-fit: contain; /* এখানে পরিবর্তন */
+    object-position: top;
+    display: none; 
+    border-radius: 8px;
+    animation: imgGlow 3s ease-in-out infinite;
+}
+  }
+  @keyframes imgGlow {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(233,30,140,0.3)); }
+    50%       { filter: drop-shadow(0 0 28px rgba(233,30,140,0.6)); }
+  }
+  .placeholder-box {
+    width: 100%; height: 100%;
+    border: 2.5px dashed rgba(255,255,255,0.6);
+    border-radius: 8px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    color: #fff; text-align: center; padding: 24px;
+    animation: placeholderPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes placeholderPulse {
+    0%, 100% { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); }
+    50%       { border-color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.22); }
+  }
+  .placeholder-box .ph-icon { font-size: 3.5rem; animation: iconBounce 2s ease-in-out infinite; }
+  @keyframes iconBounce {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.1); }
+  }
+  .placeholder-box .ph-label { font-family: 'Fredoka One', cursive; font-size: 1.1rem; opacity: 0.9; }
+  .placeholder-box code {
+    background: rgba(255,255,255,0.25); padding: 5px 12px;
+    border-radius: 6px; font-size: 0.82rem;
+  }
+  .placeholder-box .ph-hint { font-size: 0.75rem; opacity: 0.65; line-height: 1.5; }
+
+  /* hell no overlay */
+  .overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    align-items: center; justify-content: center; flex-direction: column; gap: 22px;
+    background: rgba(244,114,182,0.93); backdrop-filter: blur(8px);
+  }
+  .overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .ov-emoji { font-size: 5rem; animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both; }
+  .ov-text {
+    font-family: 'Fredoka One', cursive; font-size: 2.8rem; color: #fff;
+    text-align: center; padding: 0 24px;
+    animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) 0.08s both;
+  }
+  .ov-close {
+    font-family: 'Fredoka One', cursive; font-size: 1.05rem;
+    padding: 12px 32px; border: 2.5px solid #fff;
+    background: transparent; color: #fff; border-radius: 50px; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    animation: popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) 0.16s both;
+  }
+  .ov-close:hover { background: #fff; color: #e91e8c; }
+  @keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  /* page transition */
+  .page-transition {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: #f472b6;
+    animation: transOut 0.5s ease forwards;
+  }
+  .page-transition.go { display: block; }
+  @keyframes transOut {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+<div class="page-transition" id="pageTransition"></div>
+
+<div class="container">
+  <div class="left">
+    <div class="bubble">
+      <h1>Looking for<br><span>Nafid Baby</span><br>??…</h1>
+    </div>
+    <div class="btns">
+      <button class="btn btn-no" onclick="showNo()">
+        <span class="grip">✋</span>
+        hell no !!
+      </button>
+      <button class="btn btn-yes" onclick="goToPassword()">
+        <span class="ribbon">🎀</span>
+        fuck yah!!
+      </button>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="img-wrap">
+      <div class="img-box">
+        <!-- 📸 ADD IMAGE: change src="" to src="yourphoto.png" -->
+        <img id="charImg" src="Picsart_26-03-27_19-39-36-416.png" alt="Nafid">
+        <div class="placeholder-box" id="placeholder">
+          <span class="ph-icon">📸</span>
+          <span class="ph-label">ADD IMAGE HERE</span>
+          <code>src="yourphoto.png"</code>
+          <span class="ph-hint">Put photo in same folder<br>then set the src above</span>
+        </div>
+      </div>
+      <div class="img-shadow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- hell no overlay -->
+<div class="overlay" id="overlay">
+  <div class="ov-emoji">💀</div>
+  <div class="ov-text">Too bad…<br>he'll find you anyway 😈</div>
+  <button class="ov-close" onclick="closeOverlay()">↩ go back</button>
+</div>
+
+<script>
+  // particles
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'p';
+    const size = 4 + Math.random() * 10;
+    p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${6+Math.random()*10}s;animation-delay:${Math.random()*10}s;`;
+    pc.appendChild(p);
+  }
+  // auto show image
+  const img = document.getElementById('charImg');
+  if (img.getAttribute('src')) {
+    img.style.display = 'block';
+    document.getElementById('placeholder').style.display = 'none';
+  }
+
+  function showNo() {
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeOverlay() {
+    document.getElementById('overlay').classList.remove('show');
+  }
+  function goToPassword() {
+    const t = document.getElementById('pageTransition');
+    t.classList.add('go');
+    setTimeout(() => { window.location.href = 'password.html'; }, 500);
+  }
+</script>
+</body>
+</html>
